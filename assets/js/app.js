@@ -254,6 +254,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <i class="ph-fill ph-star"></i>
               <span>${p.rating.toFixed(1)}</span>
               <span class="reviews-num">(${p.reviewsCount} reviews)</span>
+              ${typeof p.soldCount === 'number' ? `<span class="sold-badge">${p.soldCount} sold</span>` : ''}
             </div>
 
             <div class="price-row">
@@ -833,6 +834,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <i class="ph-fill ph-star"></i>
             <span>${product.rating.toFixed(1)}</span>
             <span class="reviews-num">(${product.reviewsCount} customer reviews)</span>
+            ${typeof product.soldCount === 'number' ? `<span class="sold-badge" style="margin-left:0.5rem;">${product.soldCount} sold</span>` : ''}
             <span style="margin-left: 0.5rem; color: var(--success); font-weight: 700;">● In Stock (Authentic)</span>
           </div>
 

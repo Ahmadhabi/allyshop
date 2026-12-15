@@ -1099,6 +1099,18 @@ button {
   font-size: 0.75rem;
 }
 
+.rating-row .sold-badge {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #E9D5FF;
+  background: rgba(157, 78, 221, 0.18);
+  border: 1px solid rgba(192, 132, 252, 0.3);
+  padding: 0.14rem 0.52rem;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
 .price-row {
   display: flex;
   align-items: baseline;
