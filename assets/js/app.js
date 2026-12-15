@@ -84,6 +84,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // ================= 1. Initial Render =================
   function init() {
     initIntroSplash();
+    const allCatBtn = document.querySelector('.cat-btn[data-category="all"]');
+    if (allCatBtn) {
+      allCatBtn.innerHTML = `<i class="ph ph-squares-four"></i> All (${state.products.length})`;
+    }
     renderProducts();
     updateCartUI();
     updateWishlistUI();
@@ -269,8 +273,10 @@ document.addEventListener("DOMContentLoaded", () => {
   function formatCategory(cat) {
     const map = {
       "jewelry": "💍 Jewelry & Handchains",
+      "lipsticks": "💄 Lipsticks & Lip Pencils",
       "pressons": "💅 Luxury Press-On Nails",
       "nail-paints": "🎨 Nail Paints & Sets",
+      "deals": "🎁 Deals & Bundles",
       "nails": "💅 Nails & Care"
     };
     return map[cat] || cat;
