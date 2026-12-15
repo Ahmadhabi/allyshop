@@ -331,6 +331,84 @@ const PRODUCTS_DATA = [
       "Matte, Gloss & Velvet Finishes",
       "Complete Bundle at Rs. 999"
     ]
+  },
+  {
+    id: "aylle-14",
+    name: "Stainless Steel Rimeston Bracelet",
+    category: "jewelry",
+    price: 699,
+    originalPrice: 950,
+    discount: "26% OFF",
+    rating: 4.9,
+    reviewsCount: 86,
+    isBestSeller: true,
+    isNew: true,
+    isFlashSale: true,
+    image: "assets/images/stainless-steel-rimeston-bracelet.jpg",
+    secondaryImage: "assets/images/stainless-steel-rimeston-bracelet.jpg",
+    description: "Delicate luxury Stainless Steel Rimeston Bracelet studded with shimmering floral/clover rhinestone links. Anti-tarnish, waterproof, and crafted for an effortless everyday sparkle.",
+    shades: [
+      { name: "Silver & Crystal Clover", hex: "#C8CED8" }
+    ],
+    features: [
+      "100% Stainless Steel Quality",
+      "Sparkling Floral Rhinestone Links",
+      "Anti-Tarnish & Skin-Friendly",
+      "Elegant Everyday & Party Bracelet"
+    ]
+  },
+  {
+    id: "aylle-15",
+    name: "Pinterest Pendants (Starting from Rs. 450)",
+    category: "jewelry",
+    price: 450,
+    originalPrice: 650,
+    discount: "31% OFF",
+    rating: 5.0,
+    reviewsCount: 152,
+    isBestSeller: true,
+    isNew: true,
+    isFlashSale: true,
+    image: "assets/images/pinterest-pendants.jpg",
+    secondaryImage: "assets/images/pinterest-pendants.jpg",
+    description: "Trendy Pinterest-aesthetic dainty pendants crafted from premium stainless steel with colour guarantee! Choose from open hearts, swan crystals, bows, roses, and butterfly designs — starting from Rs. 450.",
+    shades: [
+      { name: "Gold Heart / Bow / Rose", hex: "#D4AF37" },
+      { name: "Silver Heart / Pink Swan", hex: "#D1D5DB" },
+      { name: "Purple Butterfly", hex: "#A855F7" },
+      { name: "Triple Black Butterfly", hex: "#1F2937" }
+    ],
+    features: [
+      "Stainless Steel with Colour Guarantee",
+      "Starting from Rs. 450",
+      "Pinterest Aesthetic Dainty Designs",
+      "Waterproof & Anti-Tarnish Finish"
+    ]
+  },
+  {
+    id: "aylle-16",
+    name: "Nude Brown Lipcombo",
+    category: "lipsticks",
+    price: 250,
+    originalPrice: 380,
+    discount: "34% OFF",
+    rating: 4.9,
+    reviewsCount: 119,
+    isBestSeller: true,
+    isNew: true,
+    isFlashSale: true,
+    image: "assets/images/nude-brown-lipcombo.jpg",
+    secondaryImage: "assets/images/nude-brown-lipcombo.jpg",
+    description: "Perfect 2-in-1 Nude Brown Lipcombo featuring a richly pigmented Ultimate Lip Liner paired with a Soft Velvet Matte Lip Gloss. Ideal everyday chocolate-nude shade combo at Rs. 250 each.",
+    shades: [
+      { name: "Nude Brown Liner & Gloss", hex: "#8E5B4B" }
+    ],
+    features: [
+      "2-in-1 Lip Liner + Velvet Gloss Combo",
+      "Creamy & Pigmented Nude Brown Tone",
+      "Smooth Matte Velvet Finish",
+      "Rs. 250 Each"
+    ]
   }
 ];
 
