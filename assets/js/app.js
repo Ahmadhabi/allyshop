@@ -95,12 +95,14 @@ document.addEventListener("DOMContentLoaded", () => {
     setupEventListeners();
   }
 
-  // ================= 1b. Luxury Intro Splash =================
+  // ================= 1b. Luxury Logo Intro Splash =================
   function initIntroSplash() {
     const introOverlay = document.getElementById("introOverlay");
     const introCtaWrap = document.getElementById("introCtaWrap");
     const introContinueBtn = document.getElementById("introContinueBtn");
     const introParticles = document.getElementById("introParticles");
+    const introDivider = document.getElementById("introDivider");
+    const introEmblemTilt = document.getElementById("introEmblemTilt");
 
     if (!introOverlay || !introCtaWrap || !introContinueBtn) {
       document.body.classList.remove("intro-active");
@@ -112,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Populate floating luxury shimmer particles
     if (introParticles && !prefersReducedMotion) {
-      const particleCount = 22;
+      const particleCount = 26;
       const fragment = document.createDocumentFragment();
       for (let i = 0; i < particleCount; i++) {
         const dot = document.createElement("span");
@@ -122,16 +124,40 @@ document.addEventListener("DOMContentLoaded", () => {
         dot.style.height = `${size}px`;
         dot.style.left = `${(Math.random() * 100).toFixed(2)}%`;
         dot.style.setProperty("--p-dur", `${(Math.random() * 4 + 4.2).toFixed(2)}s`);
-        dot.style.setProperty("--p-delay", `${(Math.random() * 2.4).toFixed(2)}s`);
-        dot.style.setProperty("--p-drift", `${((Math.random() - 0.5) * 70).toFixed(0)}px`);
+        dot.style.setProperty("--p-delay", `${(Math.random() * 2.5).toFixed(2)}s`);
+        dot.style.setProperty("--p-drift", `${((Math.random() - 0.5) * 80).toFixed(0)}px`);
         fragment.appendChild(dot);
       }
       introParticles.appendChild(fragment);
     }
 
-    // Reveal the Continue button once the intro animation finishes
-    const revealDelay = prefersReducedMotion ? 250 : 2250;
+    // Subtle 3D tilt response on pointer movement
+    let tiltEnabled = false;
+    const handlePointerMove = (e) => {
+      if (!tiltEnabled || !introEmblemTilt || prefersReducedMotion) return;
+      const rect = introOverlay.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      introEmblemTilt.style.transform =
+        `rotateY(${(nx * 10).toFixed(2)}deg) rotateX(${(-ny * 10).toFixed(2)}deg)`;
+    };
+
+    const handlePointerLeave = () => {
+      if (introEmblemTilt) introEmblemTilt.style.transform = "";
+    };
+
+    if (!prefersReducedMotion && introEmblemTilt) {
+      setTimeout(() => {
+        tiltEnabled = true;
+      }, 1250);
+      introOverlay.addEventListener("pointermove", handlePointerMove);
+      introOverlay.addEventListener("pointerleave", handlePointerLeave);
+    }
+
+    // Reveal the Continue option once the logo animation finishes
+    const revealDelay = prefersReducedMotion ? 250 : 2550;
     const revealTimer = setTimeout(() => {
+      if (introDivider) introDivider.classList.add("is-done");
       introContinueBtn.disabled = false;
       introCtaWrap.classList.add("is-ready");
     }, revealDelay);
@@ -140,7 +166,11 @@ document.addEventListener("DOMContentLoaded", () => {
     function openWebsite() {
       if (hasExited || introContinueBtn.disabled) return;
       hasExited = true;
+      tiltEnabled = false;
       clearTimeout(revealTimer);
+      document.removeEventListener("keydown", handleKeyEnter);
+      introOverlay.removeEventListener("pointermove", handlePointerMove);
+      introOverlay.removeEventListener("pointerleave", handlePointerLeave);
       introOverlay.classList.add("is-exiting");
       document.body.classList.remove("intro-active");
 
@@ -156,10 +186,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }, { once: true });
 
-      setTimeout(finishExit, 800);
+      setTimeout(finishExit, 850);
+    }
+
+    function handleKeyEnter(e) {
+      if ((e.key === "Enter" || e.key === " ") && !introContinueBtn.disabled) {
+        e.preventDefault();
+        openWebsite();
+      }
     }
 
     introContinueBtn.addEventListener("click", openWebsite);
+    document.addEventListener("keydown", handleKeyEnter);
   }
 
   // ================= 2. Render Products =================

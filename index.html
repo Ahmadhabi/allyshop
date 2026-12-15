@@ -44,16 +44,29 @@
 
 <body class="intro-active">
 
-  <!-- ================= Luxury Intro Splash Overlay ================= -->
+  <!-- ================= Luxury Logo Intro Splash Overlay ================= -->
   <div class="intro-overlay" id="introOverlay" role="dialog" aria-modal="true" aria-label="Welcome to Aylle Shop">
-    <div class="intro-bg-glow intro-glow-1"></div>
-    <div class="intro-bg-glow intro-glow-2"></div>
+    <div class="intro-spotlight" aria-hidden="true"></div>
+    <div class="intro-rays" aria-hidden="true"></div>
+    <div class="intro-bg-glow intro-glow-1" aria-hidden="true"></div>
+    <div class="intro-bg-glow intro-glow-2" aria-hidden="true"></div>
     <div class="intro-particles" id="introParticles" aria-hidden="true"></div>
 
     <div class="intro-stage">
-      <div class="intro-emblem-wrap">
-        <div class="intro-ring intro-ring-outer"></div>
-        <div class="intro-ring intro-ring-inner"></div>
+      <div class="intro-emblem-wrap" id="introEmblemTilt">
+        <div class="intro-shockwave" aria-hidden="true"></div>
+        <div class="intro-pulse-halo" aria-hidden="true"></div>
+        <div class="intro-ring intro-ring-outer" aria-hidden="true"></div>
+        <div class="intro-ring intro-ring-inner" aria-hidden="true">
+          <span class="intro-orbit-gem intro-gem-1"></span>
+          <span class="intro-orbit-gem intro-gem-2"></span>
+        </div>
+
+        <span class="intro-star intro-star-1" aria-hidden="true">✦</span>
+        <span class="intro-star intro-star-2" aria-hidden="true">✦</span>
+        <span class="intro-star intro-star-3" aria-hidden="true">✦</span>
+        <span class="intro-star intro-star-4" aria-hidden="true">✦</span>
+
         <div class="intro-logo-box">
           <img src="assets/images/logo.jpg" alt="Aylle Shop Logo" class="intro-logo-img" />
           <span class="intro-logo-sheen" aria-hidden="true"></span>
@@ -62,11 +75,11 @@
 
       <div class="intro-copy">
         <span class="intro-kicker">
-          <i class="ph-bold ph-sparkle"></i> Welcome to Aylle.Shop
+          <i class="ph-bold ph-sparkle"></i> Official Luxury Boutique
         </span>
         <h2 class="intro-brand-title">Aylle Shop</h2>
-        <p class="intro-tagline">Luxury Jewelry &bull; Handmade Press-On Nails &bull; Glamour</p>
-        <div class="intro-divider" aria-hidden="true">
+        <p class="intro-tagline">Luxury Jewelry &bull; Press-On Nails &bull; Lipsticks &amp; Glamour</p>
+        <div class="intro-divider" id="introDivider" aria-hidden="true">
           <span class="intro-divider-fill"></span>
         </div>
       </div>
@@ -77,6 +90,7 @@
           <i class="ph-bold ph-arrow-right"></i>
           <span class="intro-btn-shine" aria-hidden="true"></span>
         </button>
+        <span class="intro-cta-hint">Tap Continue to enter Aylle.Shop</span>
       </div>
     </div>
   </div>
