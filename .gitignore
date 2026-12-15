@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+app/node_modules/
+
+# Environment Variables & Secrets
+.env
+backend/.env
+app/.env
+
+# Expo & Mobile Build Artifacts
+app/.expo/
+app/dist/
+app/web-build/
+*.apk
+*.aab
+
+# Logs & Debug
+logs/
+*.log
+npm-debug.log*
+
+# System Files
+.DS_Store
+Thumbs.db

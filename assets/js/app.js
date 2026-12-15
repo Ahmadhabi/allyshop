@@ -83,11 +83,79 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ================= 1. Initial Render =================
   function init() {
+    initIntroSplash();
     renderProducts();
     updateCartUI();
     updateWishlistUI();
     initCountdown();
     setupEventListeners();
+  }
+
+  // ================= 1b. Luxury Intro Splash =================
+  function initIntroSplash() {
+    const introOverlay = document.getElementById("introOverlay");
+    const introCtaWrap = document.getElementById("introCtaWrap");
+    const introContinueBtn = document.getElementById("introContinueBtn");
+    const introParticles = document.getElementById("introParticles");
+
+    if (!introOverlay || !introCtaWrap || !introContinueBtn) {
+      document.body.classList.remove("intro-active");
+      return;
+    }
+
+    const prefersReducedMotion = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Populate floating luxury shimmer particles
+    if (introParticles && !prefersReducedMotion) {
+      const particleCount = 22;
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < particleCount; i++) {
+        const dot = document.createElement("span");
+        dot.className = "intro-particle";
+        const size = (Math.random() * 5 + 2.5).toFixed(1);
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+        dot.style.setProperty("--p-dur", `${(Math.random() * 4 + 4.2).toFixed(2)}s`);
+        dot.style.setProperty("--p-delay", `${(Math.random() * 2.4).toFixed(2)}s`);
+        dot.style.setProperty("--p-drift", `${((Math.random() - 0.5) * 70).toFixed(0)}px`);
+        fragment.appendChild(dot);
+      }
+      introParticles.appendChild(fragment);
+    }
+
+    // Reveal the Continue button once the intro animation finishes
+    const revealDelay = prefersReducedMotion ? 250 : 2250;
+    const revealTimer = setTimeout(() => {
+      introContinueBtn.disabled = false;
+      introCtaWrap.classList.add("is-ready");
+    }, revealDelay);
+
+    let hasExited = false;
+    function openWebsite() {
+      if (hasExited || introContinueBtn.disabled) return;
+      hasExited = true;
+      clearTimeout(revealTimer);
+      introOverlay.classList.add("is-exiting");
+      document.body.classList.remove("intro-active");
+
+      const finishExit = () => {
+        if (introOverlay.parentNode) {
+          introOverlay.remove();
+        }
+      };
+
+      introOverlay.addEventListener("transitionend", (e) => {
+        if (e.target === introOverlay && e.propertyName === "opacity") {
+          finishExit();
+        }
+      }, { once: true });
+
+      setTimeout(finishExit, 800);
+    }
+
+    introContinueBtn.addEventListener("click", openWebsite);
   }
 
   // ================= 2. Render Products =================

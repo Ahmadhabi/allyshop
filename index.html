@@ -34,9 +34,52 @@
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css" />
+  <noscript>
+    <style>
+      .intro-overlay { display: none !important; }
+      body.intro-active { overflow: auto !important; }
+    </style>
+  </noscript>
 </head>
 
-<body>
+<body class="intro-active">
+
+  <!-- ================= Luxury Intro Splash Overlay ================= -->
+  <div class="intro-overlay" id="introOverlay" role="dialog" aria-modal="true" aria-label="Welcome to Aylle Shop">
+    <div class="intro-bg-glow intro-glow-1"></div>
+    <div class="intro-bg-glow intro-glow-2"></div>
+    <div class="intro-particles" id="introParticles" aria-hidden="true"></div>
+
+    <div class="intro-stage">
+      <div class="intro-emblem-wrap">
+        <div class="intro-ring intro-ring-outer"></div>
+        <div class="intro-ring intro-ring-inner"></div>
+        <div class="intro-logo-box">
+          <img src="assets/images/logo.jpg" alt="Aylle Shop Logo" class="intro-logo-img" />
+          <span class="intro-logo-sheen" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="intro-copy">
+        <span class="intro-kicker">
+          <i class="ph-bold ph-sparkle"></i> Welcome to Aylle.Shop
+        </span>
+        <h2 class="intro-brand-title">Aylle Shop</h2>
+        <p class="intro-tagline">Luxury Jewelry &bull; Handmade Press-On Nails &bull; Glamour</p>
+        <div class="intro-divider" aria-hidden="true">
+          <span class="intro-divider-fill"></span>
+        </div>
+      </div>
+
+      <div class="intro-cta-wrap" id="introCtaWrap">
+        <button type="button" class="intro-continue-btn" id="introContinueBtn" disabled>
+          <span class="intro-btn-text">Continue</span>
+          <i class="ph-bold ph-arrow-right"></i>
+          <span class="intro-btn-shine" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- ================= Top Announcement Bar ================= -->
   <div class="top-bar">
